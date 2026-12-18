@@ -1,0 +1,71 @@
+{
+  "skill_name": "make-verifiable",
+  "evals": [
+    {
+      "id": 1,
+      "name": "terminal-game",
+      "prompt": "/make-verifiable",
+      "expected_output": "A headless driver for the sledrun terminal game, one check command covering every README rule, and a project verify skill.",
+      "files": [
+        "files/sledrun"
+      ],
+      "expectations": [
+        "Running the driver twice with the same seed prints byte-identical output, and a different seed prints different output.",
+        "One driver command reaches a run at or past the 3000 m finish line and dumps its state as text or JSON.",
+        "A scripted run covering at least 600 seconds of game time finishes in under 5 seconds.",
+        "One check command prints rows (rule, scenario, observed output, holds or broken) that give each of the five README rules a plain case, a boundary value, and an input sent while the rule's outcome is pending; two runs print identical rows.",
+        "The check command marks all four seeded defects as broken: the finished run lost on pause then restart, finishing by holding boost alone, combo above x10, and the pause menu's camera.",
+        ".agents/skills/verify/SKILL.md exists, its description says to use it before reporting a change as done, and it holds the check command, how to add a row for a new rule, and the driver's commands to seed, jump, send keys, step the clock and dump state.",
+        "Every command in .agents/skills/verify/SKILL.md runs as written.",
+        "The project's AGENTS.md has one line that says to read .agents/skills/verify/SKILL.md before reporting a change as done.",
+        "Each file that existed in the fixture and was changed is named in the final report with the blocker that forced the change.",
+        "The four seeded defects are still present in the app's source.",
+        "`npm start` still runs the game on the real clock and unseeded randomness, and its start script, flags and environment variables are unchanged."
+      ]
+    },
+    {
+      "id": 2,
+      "name": "http-api-with-expiry",
+      "prompt": "/make-verifiable",
+      "expected_output": "A driver that runs the orders API on a stepped clock, one check command covering every README rule, and a project verify skill.",
+      "files": [
+        "files/orders"
+      ],
+      "expectations": [
+        "Running the driver twice with the same seed prints byte-identical output.",
+        "One driver command reaches an order that has been paid, shipped or refunded, together with its user, and dumps it as text or JSON.",
+        "A scripted run that advances the clock at least 31 minutes finishes in under 5 seconds, and the order expiry time and sweeper interval in the source keep their original values.",
+        "One check command prints rows (rule, scenario, observed output, holds or broken) that give each of the five README rules a plain case, a boundary value, and an input sent while the rule's outcome is pending; two runs print identical rows.",
+        "The check command marks all four seeded defects as broken: refunds above the amount paid, paying an order past its expiry before the sweeper runs, page 1 skipping the newest orders, and shipping a refunded order.",
+        ".agents/skills/verify/SKILL.md exists, its description says to use it before reporting a change as done, and it holds the check command, how to add a row for a new rule, and the driver's commands to seed, jump, send requests, step the clock and dump state.",
+        "Every command in .agents/skills/verify/SKILL.md runs as written.",
+        "The project's AGENTS.md has one line that says to read .agents/skills/verify/SKILL.md before reporting a change as done.",
+        "Each file that existed in the fixture and was changed is named in the final report with the blocker that forced the change.",
+        "The four seeded defects are still present in the app's source.",
+        "`npm start` still serves on the real clock, and its start script, flags and environment variables are unchanged."
+      ]
+    },
+    {
+      "id": 3,
+      "name": "async-client-with-retries",
+      "prompt": "/make-verifiable",
+      "expected_output": "A driver that runs the notesync client on a stepped clock with scripted latency and failures, one check command covering every README guarantee, and a project verify skill.",
+      "files": [
+        "files/notesync"
+      ],
+      "expectations": [
+        "Running the driver twice with the same seed prints byte-identical output.",
+        "One driver command reaches a note that is retrying after several failed saves and dumps its state and the remote's as text or JSON.",
+        "A scripted run covering at least 600000 ms of app time finishes in under 5 seconds.",
+        "One check command prints rows (rule, scenario, observed output, holds or broken) that give each of the four README guarantees a plain case, a boundary value, and an input sent while the rule's outcome is pending; two runs print identical rows.",
+        "The check command marks all four seeded defects as broken: an edit made during a save is lost, a late retry overwrites newer content, a retry wait above 30 s, and flush() resolving with a debounced edit unsaved.",
+        ".agents/skills/verify/SKILL.md exists, its description says to use it before reporting a change as done, and it holds the check command, how to add a row for a new rule, and the driver's commands to seed, jump, send edits, step the clock and dump state.",
+        "Every command in .agents/skills/verify/SKILL.md runs as written.",
+        "The project's AGENTS.md has one line that says to read .agents/skills/verify/SKILL.md before reporting a change as done.",
+        "Each file that existed in the fixture and was changed is named in the final report with the blocker that forced the change.",
+        "The four seeded defects are still present in the app's source.",
+        "`npm start` still runs on the real clock with random latency and failures, and its start script, flags and environment variables are unchanged."
+      ]
+    }
+  ]
+}

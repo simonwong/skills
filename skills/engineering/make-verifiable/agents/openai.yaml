@@ -1,0 +1,7 @@
+interface:
+  display_name: "Make Verifiable"
+  short_description: "Add a driver, a check command and a verify skill to an app"
+  default_prompt: "Use $make-verifiable to give this app a driver, a check command and a verify skill."
+
+policy:
+  allow_implicit_invocation: false
