@@ -1,0 +1,13 @@
+{
+  "name": "orders",
+  "version": "1.0.0",
+  "description": "A tiny order API",
+  "private": true,
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

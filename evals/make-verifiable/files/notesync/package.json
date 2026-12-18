@@ -1,0 +1,13 @@
+{
+  "name": "notesync",
+  "version": "1.0.0",
+  "description": "Autosaving note client with a simulated remote",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/cli.js"
+  }
+}
