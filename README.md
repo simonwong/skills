@@ -56,6 +56,15 @@ npx skills@latest add simonwong/skills
 
 </details>
 
+<details open>
+<summary><b>Agent 说改完了，却没法自己验证</b></summary>
+
+<br>
+
+`make-verifiable` 给应用写一个 driver 脚本：固定种子、可步进的时钟、一条命令跳到任意状态、把状态和用户看到的内容打印成文本。再写一条检查命令，把 README 里的每条规则各跑几个场景，最后生成项目自己的 verify skill。
+
+</details>
+
 ## Reference
 
 Skills 分为两种调用方式：
@@ -70,9 +79,12 @@ Skills 分为两种调用方式：
 | Skill | 调用方式 | 用途 |
 | --- | :---: | --- |
 | `code-simplifier` | 👤 | 简化最近修改的代码，提高可读性、一致性和可维护性，同时保持行为不变。 |
+| `make-verifiable` | 👤 | 给应用写一个 driver（种子、可步进时钟、状态跳转、文本输出）和一条逐条检查规则的命令，再生成项目级 verify skill。 |
 | `ship-pr` | 👤 | 把当前改动按意图分批提交，再走开 PR、合并、删分支的完整流程。 |
 
 `ship-pr` 先判断哪些改动属于本次 PR，无关的脏文件保持不提交；已在功能分支且无未提交改动时，直接从开 PR 开始。合并被 CI、review 或冲突挡住时会停下并报告，不强推。
+
+`make-verifiable` 在 driver 进程里替换时钟、随机数和外部调用，只有替换不到的地方才改应用源码；应用的启动命令、参数和环境变量保持原样。发现的缺陷只列进报告。verify skill 写在项目的 `.agents/skills/verify/`，并在项目的 `AGENTS.md` 或 `CLAUDE.md` 里加一行指向它。
 
 ### Misc
 
@@ -89,6 +101,7 @@ Skills 分为两种调用方式：
 skills/
 ├── engineering/
 │   ├── code-simplifier/
+│   ├── make-verifiable/
 │   └── ship-pr/
 └── misc/
     ├── claude-dispatch/
